@@ -11,8 +11,13 @@ APP=/opt/throughline
 [ "$(id -u)" = 0 ] || { echo "Run this as root." >&2; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -q
-apt-get install -qy git python3-venv ufw unattended-upgrades
+# A new server is often still installing its own updates, so wait for that to finish.
+for try in {1..15}; do
+    apt-get update -q && break
+    [ "$try" -lt 15 ] || { echo "The package system stayed busy or unreachable." >&2; exit 1; }
+    sleep 20
+done
+apt-get -o DPkg::Lock::Timeout=900 install -qy git python3-venv ufw unattended-upgrades
 
 # Nothing here listens for visitors, so only SSH may come in.
 ufw allow OpenSSH
