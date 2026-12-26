@@ -105,4 +105,6 @@ Lists are downloaded at run time. Only the fact that a list contains one of our 
 .venv/bin/pytest
 ```
 
+On Windows, use `.venv\Scripts\` in place of `.venv/bin/`.
+
 Tests use no network.

@@ -11,3 +11,7 @@ data/
 site/
 *.db
 *.db-*
+
+# Private notes for local work: server address, plans, anything not for the public.
+CLAUDE.local.md
+.claude/settings.local.json
