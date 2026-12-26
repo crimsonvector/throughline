@@ -1,0 +1,522 @@
+# Brands to watch. `sites` are the real addresses and are never reported.
+# `common = true` marks names that are also ordinary words or surnames: on their own
+# they prove nothing, so they count only beside a number or a lure word.
+
+[adobe]
+sites = ["adobe.com"]
+common = true
+
+[aetna]
+sites = ["aetna.com"]
+common = true
+
+[airbnb]
+sites = ["airbnb.com"]
+
+[allstate]
+sites = ["allstate.com"]
+
+[amazon]
+sites = ["amazon.com"]
+common = true
+
+[americanexpress]
+sites = ["americanexpress.com"]
+
+[anthem]
+sites = ["anthem.com"]
+common = true
+
+[anthropic]
+sites = ["anthropic.com"]
+
+[apple]
+sites = ["apple.com"]
+common = true
+
+[athene]
+sites = ["athene.com"]
+common = true
+
+[atlassian]
+sites = ["atlassian.com"]
+
+[atomicwallet]
+sites = ["atomicwallet.io"]
+
+[azure]
+sites = ["azure.com"]
+common = true
+
+[bankofamerica]
+sites = ["bankofamerica.com"]
+
+[binance]
+sites = ["binance.com", "binance.us"]
+
+[bingx]
+sites = ["bingx.com"]
+
+[bitfinex]
+sites = ["bitfinex.com"]
+
+[bitget]
+sites = ["bitget.com"]
+
+[bithumb]
+sites = ["bithumb.com"]
+
+[bitmart]
+sites = ["bitmart.com"]
+
+[bitso]
+sites = ["bitso.com"]
+
+[bitstamp]
+sites = ["bitstamp.net"]
+
+[block]
+sites = ["block.xyz"]
+common = true
+
+[bluequbit]
+sites = ["bluequbit.io"]
+
+[bnymellon]
+sites = ["bnymellon.com"]
+
+[bybit]
+sites = ["bybit.com"]
+
+[capitalone]
+sites = ["capitalone.com"]
+
+[centene]
+sites = ["centene.com"]
+
+[chase]
+sites = ["chase.com"]
+common = true
+
+[chatgpt]
+sites = ["chatgpt.com"]
+
+[cigna]
+sites = ["cigna.com"]
+
+[cisco]
+sites = ["cisco.com"]
+
+[citizensbank]
+sites = ["citizensbank.com"]
+common = true
+
+[classiq]
+sites = ["classiq.io"]
+
+[coinbase]
+sites = ["coinbase.com"]
+
+[coincheck]
+sites = ["coincheck.com"]
+
+[coinex]
+sites = ["coinex.com"]
+
+[coloniallife]
+sites = ["coloniallife.com"]
+
+[corebridgefinancial]
+sites = ["corebridgefinancial.com"]
+
+[crowdstrike]
+sites = ["crowdstrike.com"]
+
+[crypto]
+sites = ["crypto.com"]
+common = true
+
+[cvshealth]
+sites = ["cvshealth.com"]
+
+[databricks]
+sites = ["databricks.com"]
+
+[datadoghq]
+sites = ["datadoghq.com"]
+
+[datarobot]
+sites = ["datarobot.com"]
+
+[deepl]
+sites = ["deepl.com"]
+
+[digifinex]
+sites = ["digifinex.com"]
+
+[docusign]
+sites = ["docusign.com"]
+
+[dropbox]
+sites = ["dropbox.com"]
+
+[dwavesys]
+sites = ["dwavesys.com"]
+
+[electrum]
+sites = ["electrum.org"]
+common = true
+
+[elevancehealth]
+sites = ["elevancehealth.com"]
+
+[equitable]
+sites = ["equitable.com"]
+common = true
+
+[etoro]
+sites = ["etoro.com"]
+
+[etrade]
+sites = ["etrade.com"]
+
+[exodus]
+sites = ["exodus.com"]
+common = true
+
+[facebook]
+sites = ["facebook.com"]
+
+[farmers]
+sites = ["farmers.com"]
+common = true
+
+[firstcitizens]
+sites = ["firstcitizens.com"]
+
+[geico]
+sites = ["geico.com"]
+
+[gemini]
+sites = ["gemini.com"]
+common = true
+
+[github]
+sites = ["github.com"]
+
+[gmail]
+sites = ["gmail.com"]
+
+[goldmansachs]
+sites = ["goldmansachs.com"]
+
+[google]
+sites = ["google.com"]
+
+[guarda]
+sites = ["guarda.com"]
+common = true
+
+[guardianlife]
+sites = ["guardianlife.com"]
+common = true
+
+[hubspot]
+sites = ["hubspot.com"]
+
+[huggingface]
+sites = ["huggingface.co"]
+
+[humana]
+sites = ["humana.com"]
+
+[huntington]
+sites = ["huntington.com"]
+common = true
+
+[infleqtion]
+sites = ["infleqtion.com"]
+
+[intel]
+sites = ["intel.com"]
+common = true
+
+[jasper]
+sites = ["jasper.ai"]
+common = true
+
+[jpmorganchase]
+sites = ["jpmorganchase.com"]
+
+[kaiserpermanente]
+sites = ["kaiserpermanente.org"]
+
+[kraken]
+sites = ["kraken.com"]
+
+[kucoin]
+sites = ["kucoin.com"]
+
+[lbank]
+sites = ["lbank.com"]
+
+[ledger]
+sites = ["ledger.com"]
+common = true
+
+[libertymutual]
+sites = ["libertymutual.com"]
+
+[liquid]
+sites = ["liquid.com"]
+common = true
+
+[mailchimp]
+sites = ["mailchimp.com"]
+
+[massmutual]
+sites = ["massmutual.com"]
+
+[meta]
+sites = ["meta.com"]
+common = true
+
+[metamask]
+sites = ["metamask.io"]
+
+[metlife]
+sites = ["metlife.com"]
+
+[microsoft]
+sites = ["microsoft.com"]
+
+[midjourney]
+sites = ["midjourney.com"]
+
+[morganstanley]
+sites = ["morganstanley.com"]
+
+[myetherwallet]
+sites = ["myetherwallet.com"]
+
+[nationwide]
+sites = ["nationwide.com"]
+common = true
+
+[netflix]
+sites = ["netflix.com"]
+
+[newyorklife]
+sites = ["newyorklife.com"]
+
+[northwesternmutual]
+sites = ["northwesternmutual.com"]
+
+[nvidia]
+sites = ["nvidia.com"]
+
+[openai]
+sites = ["openai.com"]
+
+[oracle]
+sites = ["oracle.com"]
+common = true
+
+[pacificlife]
+sites = ["pacificlife.com"]
+common = true
+
+[palantir]
+sites = ["palantir.com"]
+
+[paloaltonetworks]
+sites = ["paloaltonetworks.com"]
+
+[pasqal]
+sites = ["pasqal.com"]
+
+[paypal]
+sites = ["paypal.com"]
+
+[perplexity]
+sites = ["perplexity.ai"]
+common = true
+
+[phantom]
+sites = ["phantom.app"]
+common = true
+
+[phemex]
+sites = ["phemex.com"]
+
+[pionex]
+sites = ["pionex.com"]
+
+[poloniex]
+sites = ["poloniex.com"]
+
+[progressive]
+sites = ["progressive.com"]
+common = true
+
+[prudential]
+sites = ["prudential.com"]
+common = true
+
+[psiquantum]
+sites = ["psiquantum.com"]
+
+["q-ctrl"]
+sites = ["q-ctrl.com"]
+
+[quantinuum]
+sites = ["quantinuum.com"]
+
+[quera]
+sites = ["quera.com"]
+common = true
+
+[rabby]
+sites = ["rabby.io"]
+common = true
+
+[rigetti]
+sites = ["rigetti.com"]
+
+[runwayml]
+sites = ["runwayml.com"]
+common = true
+
+[salesforce]
+sites = ["salesforce.com"]
+
+[sandboxaq]
+sites = ["sandboxaq.com"]
+
+[scale]
+sites = ["scale.com"]
+common = true
+
+[schwab]
+sites = ["schwab.com"]
+
+[servicenow]
+sites = ["servicenow.com"]
+
+[shopify]
+sites = ["shopify.com"]
+
+[slack]
+sites = ["slack.com"]
+common = true
+
+[snowflake]
+sites = ["snowflake.com"]
+common = true
+
+[spotify]
+sites = ["spotify.com"]
+
+[squareup]
+sites = ["squareup.com"]
+
+[stability]
+sites = ["stability.ai"]
+common = true
+
+[statefarm]
+sites = ["statefarm.com"]
+
+[statestreet]
+sites = ["statestreet.com"]
+
+[stripe]
+sites = ["stripe.com"]
+common = true
+
+[surveymonkey]
+sites = ["surveymonkey.com"]
+
+[tangem]
+sites = ["tangem.com"]
+
+[tesla]
+sites = ["tesla.com"]
+common = true
+
+[travelers]
+sites = ["travelers.com"]
+common = true
+
+[trezor]
+sites = ["trezor.io"]
+
+[truist]
+sites = ["truist.com"]
+
+[trustwallet]
+sites = ["trustwallet.com"]
+
+[unitedhealthgroup]
+sites = ["unitedhealthgroup.com"]
+
+[upbit]
+sites = ["upbit.com"]
+
+[uphold]
+sites = ["uphold.com"]
+common = true
+
+[usbank]
+sites = ["usbank.com"]
+
+[wazirx]
+sites = ["wazirx.com"]
+
+[wellsfargo]
+sites = ["wellsfargo.com"]
+
+[westernsouthern]
+sites = ["westernsouthern.com"]
+
+[whitebit]
+sites = ["whitebit.com"]
+
+[workday]
+sites = ["workday.com"]
+common = true
+
+[xanadu]
+sites = ["xanadu.ai"]
+common = true
+
+[zapata]
+sites = ["zapata.ai"]
+common = true
+
+[zendesk]
+sites = ["zendesk.com"]
+
+[zengo]
+sites = ["zengo.com"]
+
+[coinjar]
+sites = ["coinjar.com"]
+
+[coinspot]
+sites = ["coinspot.com.au"]
+
+[icloud]
+sites = ["icloud.com"]
+
+[independentreserve]
+sites = ["independentreserve.com"]
+
+[robinhood]
+sites = ["robinhood.com"]
+
+[swissborg]
+sites = ["swissborg.com"]
+
+[swyftx]
+sites = ["swyftx.com", "swyftx.com.au"]
