@@ -17,6 +17,7 @@ from .store import Store
 
 log = logging.getLogger("throughline")
 STALE_DAYS = 3
+FIRST_DAYS, CATCH_UP_DAYS = 31, 7     # styles are learned from names at least a week old
 
 
 def run(args) -> int:
@@ -27,7 +28,8 @@ def run(args) -> int:
     problems = 0
     store.watch(brands)
     lists = read_lists(store)
-    for back in range(args.days - 1, -1, -1):
+    days = args.days or (CATCH_UP_DAYS if store.days() else FIRST_DAYS)
+    for back in range(days - 1, -1, -1):
         day = (yesterday - timedelta(days=back)).isoformat()
         try:
             collect(store, brands, day, lists)
@@ -84,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", default="data/throughline.db")
     sub = p.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run", help="do the daily work and write the report")
-    r.add_argument("--days", type=int, default=7, help="collect missing days this far back")
+    r.add_argument("--days", type=int, help="collect missing days this far back "
+                   f"(default: {FIRST_DAYS} the first time, then {CATCH_UP_DAYS})")
     r.add_argument("--lookups", type=int, default=2000, help="most names to look up in one run")
     r.add_argument("--brands", default=str(Path("config/brands.toml")))
     r.add_argument("--out", default="site")

@@ -76,8 +76,11 @@ def parse_feed(body: bytes) -> list[str]:
     try:
         if body[:2] == b"\x1f\x8b":
             body = gzip.decompress(body)
-        rows = json.loads(body)
-        names = [str(r.get("domainname") or "").strip().lower().strip(".") for r in rows]
+        # Each record becomes just its name as it is read: half a million records are large.
+        rows = json.loads(body, object_hook=lambda r: str(r.get("domainname") or ""))
+        if not isinstance(rows, list):
+            raise ValueError("not a list")
+        names = [r.strip().lower().strip(".") for r in rows]
     except (OSError, EOFError, zlib.error, ValueError, AttributeError, TypeError) as e:
         raise SourceError(f"registration feed: unreadable ({type(e).__name__})") from None
     names = [n for n in names if VALID.fullmatch(n)]

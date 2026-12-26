@@ -5,8 +5,10 @@ from __future__ import annotations
 import sqlite3
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+REVISED_DAYS = 4       # the feed rewrites a day's file until this many days later
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS days (
@@ -51,20 +53,23 @@ class Store:
         self.db.close()
 
     # -- names ---------------------------------------------------------------
-    def has_day(self, day: str) -> bool:
-        return self.db.execute("SELECT 1 FROM days WHERE day = ?", (day,)).fetchone() is not None
+    def is_final(self, day: str) -> bool:
+        """Whether we read this day after the feed stopped revising it."""
+        row = self.db.execute("SELECT collected_at FROM days WHERE day = ?", (day,)).fetchone()
+        last_change = (date.fromisoformat(day) + timedelta(days=REVISED_DAYS)).isoformat()
+        return row is not None and row["collected_at"][:10] > last_change
 
     def add_day(self, day: str, names_read: int, sha256: str,
                 names: Iterable[tuple[str, str, str]]) -> int:
-        """Record one day of the feed and the (domain, brand, style) rows kept from it."""
+        """Record one day of the feed. Returns how many of its (domain, brand, style) rows are new."""
         rows = [(d, day, b, s) for d, b, s in names]
         with self.db:
-            self.db.executemany(
+            new = self.db.executemany(
                 "INSERT OR IGNORE INTO names(domain, first_seen, brand, style) "
-                "VALUES (?, ?, ?, ?)", rows)
+                "VALUES (?, ?, ?, ?)", rows).rowcount
             self.db.execute("INSERT OR REPLACE INTO days VALUES (?, ?, ?, ?, ?)",
                             (day, names_read, len(rows), sha256, now()))
-        return len(rows)
+        return max(new, 0)
 
     def add_unwatched(self, day: str, names: Iterable[tuple[str, str, str]]) -> int:
         """Names in a known scam style whose brand is not in the brand file."""

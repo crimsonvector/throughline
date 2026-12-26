@@ -36,6 +36,19 @@ def test_collect_keeps_brand_names_once(store, brands):
     assert [n["domain"] for n in store.names()] == ["201581-ledger.com", "kraken-help.com"]
 
 
+def test_a_recent_day_is_read_again_for_late_names(store, brands, monkeypatch):
+    clock = ["2026-01-02T05:20:00Z"]
+    monkeypatch.setattr("throughline.store.now", lambda: clock[0])
+    assert collect(store, brands, "2026-01-01", {}, feed("201581-ledger.com")) == 1
+    late = feed("201581-ledger.com", "kraken-help.com")
+    assert collect(store, brands, "2026-01-01", {}, late) == 1
+    clock[0] = "2026-01-06T05:20:00Z"
+    assert collect(store, brands, "2026-01-01", {}, late) == 0
+    more = feed("201581-ledger.com", "kraken-help.com", "trezor-help.com")
+    assert collect(store, brands, "2026-01-01", {}, more) == 0      # final: not read any more
+    assert len(store.names()) == 2
+
+
 def test_a_learned_style_reveals_unwatched_brands(store, brands):
     scams = [f"{200000 + i}-ledger.com" for i in range(12)]
     lists = {"MetaMask": set(scams)}

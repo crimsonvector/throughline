@@ -43,17 +43,20 @@ def unwatched_brands(domains: Iterable[str], trusted: Iterable[str],
 
 def collect(store: Store, brands: dict[str, nm.Brand], day: str, lists: dict[str, set[str]],
             load: Callable[[str], tuple[list[str], str]] = feed_day) -> int:
-    """Read one day of registrations and keep the names worth checking."""
-    if store.has_day(day):
+    """Read one day of registrations and keep the names worth checking.
+
+    A recent day is read again on every run, because the feed adds to it for some days.
+    """
+    if store.is_final(day):
         return 0
     domains, digest = load(day)
-    kept = store.add_day(day, len(domains), digest, pick(domains, brands))
+    new = store.add_day(day, len(domains), digest, pick(domains, brands))
     note_listings(store, lists)
     trusted = [s for s, r in learn(store.names(), confirmed(store), day).items() if r.trusted]
     extra = store.add_unwatched(day, unwatched_brands(domains, trusted, brands))
-    log.info("%s: %d new names, %d mention a watched brand, %d fit a scam style with another word",
-             day, len(domains), kept, extra)
-    return kept
+    log.info("%s: %d registrations, %d new names mention a watched brand, %d fit a scam style "
+             "with another word", day, len(domains), new, extra)
+    return new
 
 
 def confirmed(store: Store) -> set[str]:
