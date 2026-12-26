@@ -1,0 +1,30 @@
+[Unit]
+Description=Throughline: collect, link and report
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=throughline
+StateDirectory=throughline
+WorkingDirectory=/var/lib/throughline
+ExecStart=/opt/throughline/.venv/bin/throughline --db throughline.db run \
+    --brands /opt/throughline/config/brands.toml --out site
+TimeoutStartSec=2h
+MemoryMax=700M
+
+# It only needs to write to its own folder and make outgoing connections.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+CapabilityBoundingSet=

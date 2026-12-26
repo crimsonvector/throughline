@@ -17,10 +17,10 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 ```
 
 ```bash
-.venv/bin/throughline run --days 31
+.venv/bin/throughline run
 ```
 
-The first run collects a month, because naming styles are learned from names at least a week old. After that, run it daily without `--days`. It catches up on days it missed, up to a week back.
+The first run collects a month, because naming styles are learned from names at least a week old. After that, run it daily. It catches up on days it missed, up to a week back, and reads recent days again because SANS adds to them for about four days.
 
 ```bash
 .venv/bin/throughline show 201581-ledger.com
@@ -48,7 +48,7 @@ The first run collects a month, because naming styles are learned from names at 
 | Possible | One of the two | 27% (27 of 99) |
 | Unproven | A brand name and nothing else. Counted, not reported as a scam | 3% (80 of 2,868) |
 
-The last column comes from replaying 10 September to 3 October 2026 one day at a time. Each name was judged the day after it was registered, using only the listings that existed that day, and checked against MetaMask's list on 17 October. The link rules were chosen on other months. Registration records were fetched later and only for .com and .net, so treat the figures as a good estimate.
+The last column comes from replaying 10 September to 3 October 2026 one day at a time. Each name was judged the day after it was registered, using only the listings that existed that day, and checked against MetaMask's list on 17 October. The link rules were chosen on other months. Registration records were fetched later and only for .com and .net, and SANS adds to each day's file for about four days, so on the day itself the tracker may see less than the replay did.
 
 The tracker logs every judgement it makes before a list has the name. After a week, the page shows how those turned out.
 
@@ -69,13 +69,21 @@ Sharing a server address was tested and dropped. It was barely better than chanc
 - **Watched brands only.** Other targets appear only as suggestions under "Brands you may be missing". Add them to `config/brands.toml`; only days collected after that are searched in full.
 - **Some registries refuse or limit lookups.** The tracker stops at the first refusal, remembers how long to wait, and lists it on the page. Those names can't be linked until then. Many country endings have no public lookup at all.
 
-## Running it daily
+## Running it on a server
 
-Run it on a small server, not in GitHub Actions: Actions is for building and testing the project itself. With cron, at 05:20 UTC:
+Run it on a small server of its own, not in GitHub Actions: Actions is for building and testing the project itself. A run peaks at about 300 MB of memory, so 1 GB is enough. The database grows by about 5 MB a month.
 
+Create an Ubuntu 24.04 server and paste [`deploy/install.sh`](deploy/install.sh) as its start-up script, or run it as root afterwards. It installs the tracker, lets only SSH in, and runs it twice a day. The tracker has its own account, which can't change its own code. Run the script again to update.
+
+```bash
+systemctl list-timers throughline.timer
 ```
-20 5 * * * cd /opt/throughline && .venv/bin/throughline run >> run.log 2>&1
+
+```bash
+journalctl -u throughline -n 50
 ```
+
+The page is `/var/lib/throughline/site/index.html`. Turn on your provider's backups: old registration records and logged judgements can't be downloaded again.
 
 The command exits with an error if the newest day is more than three days old or no scam list could be read, so a monitor can watch the exit code.
 
