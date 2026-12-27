@@ -3,7 +3,8 @@ Description=Run Throughline twice a day
 
 [Timer]
 # The second run picks up a day that was published late, and newly listed names.
-OnCalendar=*-*-* 05:20,17:20 UTC
+# This is 05:20 and 17:20. Writing "05:20,17:20" would mean 05:17:20 and 05:20:20.
+OnCalendar=*-*-* 05,17:20 UTC
 RandomizedDelaySec=10min
 Persistent=true
 
