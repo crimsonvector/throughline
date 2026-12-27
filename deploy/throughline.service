@@ -8,8 +8,12 @@ Type=oneshot
 User=throughline
 StateDirectory=throughline
 WorkingDirectory=/var/lib/throughline
+# Signal the watcher, if one is set up. The "-" keeps a lost signal from failing the run.
+EnvironmentFile=-/etc/throughline/alert.env
+ExecStartPre=-/bin/bash /opt/throughline/deploy/alert.sh start
 ExecStart=/opt/throughline/.venv/bin/throughline --db throughline.db run \
     --brands /opt/throughline/config/brands.toml --out site
+ExecStopPost=-/bin/bash /opt/throughline/deploy/alert.sh end
 TimeoutStartSec=2h
 MemoryMax=700M
 
