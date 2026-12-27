@@ -85,7 +85,22 @@ journalctl -u throughline -n 50
 
 The page is `/var/lib/throughline/site/index.html`. Turn on your provider's backups: old registration records and logged judgements can't be downloaded again.
 
-The command exits with an error if the newest day is more than three days old or no scam list could be read, so a monitor can watch the exit code.
+The command exits with an error if the newest day is more than three days old or no scam list could be read.
+
+### Alerts when a run fails
+
+The server can't report its own death, so an outside service has to notice the silence. The tracker can signal [Healthchecks.io](https://healthchecks.io/) (free for 20 jobs), which tells you by email or other channels if a run fails, takes more than an hour, or never starts.
+
+1. Create a check there with the cron schedule `20 5,17 * * *`, time zone UTC and a grace time of 1 hour, and make sure a notification method is on for it.
+2. Copy its ping address, then store it on the server as root. Treat it as a secret: anyone who has it can fake a healthy run.
+
+   ```bash
+   mkdir -p /etc/throughline && (umask 077; read -rp "Ping address: " u; echo "ALERT_URL=$u" > /etc/throughline/alert.env)
+   ```
+
+3. Run `systemctl start throughline` and see that the check turns green.
+
+Only the start of a run, and whether and how it failed (such as `exit-code, status 1`), are sent; never names or logs. Without an address, nothing is sent.
 
 ## Sources
 
@@ -107,4 +122,4 @@ Lists are downloaded at run time. Only the fact that a list contains one of our 
 
 On Windows, use `.venv\Scripts\` in place of `.venv/bin/`.
 
-Tests use no network.
+Tests use no outside network. Those for `deploy/alert.sh` need Linux and `curl`, and are skipped elsewhere.
