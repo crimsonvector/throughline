@@ -122,4 +122,4 @@ Lists are downloaded at run time. Only the fact that a list contains one of our 
 
 On Windows, use `.venv\Scripts\` in place of `.venv/bin/`.
 
-Tests use no outside network. Those for `deploy/alert.sh` need Linux and `curl`, and are skipped elsewhere.
+Tests use no outside network. Those that run `deploy/alert.sh` or check the timer need Linux with `curl` and systemd, and are skipped elsewhere.
