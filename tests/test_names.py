@@ -50,7 +50,27 @@ def test_ordinary_words_need_support(brands):
     assert not worth_checking(read("vanguard-goods.com", brands), brands)
     assert worth_checking(read("restorefidelity.com", brands), brands)
     assert worth_checking(read("482019-crypto.com", brands), brands)
+    assert worth_checking(read("482019keystone.com", brands), brands)
+    assert not worth_checking(read("keystone-goods.com", brands), brands)
     assert worth_checking(read("my-coinbase-thing.com", brands), brands)
+
+
+@pytest.mark.parametrize("domain, brand", [
+    ("482019coinspo.com", "coinspot"),
+    ("482019-swyft.com", "swyftx"),
+    ("482019-tangrem.com", "tangem"),
+])
+def test_a_misspelling_counts_as_the_brand_it_copies(brands, domain, brand):
+    r = read(domain, brands)
+    assert r.brand == brand
+    assert worth_checking(r, brands)
+
+
+def test_a_misspelling_needs_a_number(brands):
+    assert not worth_checking(read("swyft-goods.com", brands), brands)
+    assert not worth_checking(read("swyftcaredesk.com", brands), brands)     # both are lures
+    assert worth_checking(read("swyftxcaredesk.com", brands), brands)
+    assert worth_checking(read("swyftx-media.com", brands), brands)
 
 
 def test_two_part_endings():

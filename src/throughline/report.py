@@ -209,13 +209,16 @@ def _sources(store: Store) -> str:
                                          if paused else ""))
 
 
+def save(path: Path, text: str) -> Path:
+    """Replace a file in one step, so nobody reads half of it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    tmp.replace(path)
+    return path
+
+
 def write(a: Assessment, store: Store, out: str | Path) -> list[Path]:
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
     files = {"index.html": as_html(a, store), "campaigns.json": json.dumps(as_dict(a), indent=1),
              "indicators.csv": as_csv(a)}
-    for name, text in files.items():
-        tmp = out / f".{name}.tmp"
-        tmp.write_text(text, encoding="utf-8")
-        tmp.replace(out / name)
-    return [out / n for n in files]
+    return [save(Path(out) / name, text) for name, text in files.items()]

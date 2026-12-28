@@ -8,6 +8,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from . import feed
 from . import names as nm
 from .assess import assess, remember
 from .pipeline import collect, look_up, note_listings, read_lists
@@ -26,7 +27,7 @@ def run(args) -> int:
     brands = nm.load_brands(args.brands)
     yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
     problems = 0
-    store.watch(brands)
+    store.watch({spelling: b.name for spelling, b in brands.items()})
     lists = read_lists(store)
     days = args.days or (CATCH_UP_DAYS if store.days() else FIRST_DAYS)
     for back in range(days - 1, -1, -1):
@@ -50,7 +51,7 @@ def run(args) -> int:
     latest = store.days()[-1]["day"]
     result = assess(store, latest)
     remember(store, result)
-    for path in write(result, store, args.out):
+    for path in write(result, store, args.out) + feed.write(result, Path(args.out) / "feed"):
         log.info("wrote %s", path)
     if (yesterday - date.fromisoformat(latest)).days > STALE_DAYS or not lists:
         log.error("the report is out of date: newest day %s, lists read: %s", latest,
