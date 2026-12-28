@@ -34,9 +34,10 @@ YEAR = re.compile(r"(?:19|20)\d\d")
 
 @dataclass(frozen=True)
 class Brand:
-    name: str
+    name: str                   # one word, as compared with pieces of a name
     sites: tuple[str, ...]
     common: bool = False
+    written: str = ""           # as in the brand file, perhaps with a hyphen: "q-ctrl"
 
 
 @dataclass(frozen=True)
@@ -50,7 +51,8 @@ class Reading:
 def load_brands(path: str | Path) -> dict[str, Brand]:
     with open(path, "rb") as f:
         raw = tomllib.load(f)
-    return {n: Brand(n, tuple(v["sites"]), bool(v.get("common"))) for n, v in raw.items()}
+    return {(name := n.replace("-", "")): Brand(name, tuple(v["sites"]), bool(v.get("common")), n)
+            for n, v in raw.items()}
 
 
 def split_domain(domain: str) -> tuple[str, str]:
@@ -94,7 +96,7 @@ def read(domain: str, brands: dict[str, Brand], finder: re.Pattern | None = None
         return None
     if finder is not None and not finder.search(label):
         return None
-    pieces = _pieces(label, brands)
+    pieces = _pieces(_close_brands(label, brands), brands)
     best: tuple[str, list[str]] | None = None
     for i, piece in enumerate(pieces):
         if not piece.isalpha():
@@ -111,6 +113,17 @@ def read(domain: str, brands: dict[str, Brand], finder: re.Pattern | None = None
         return None
     lures = tuple(s for s in slots if s in LURES)
     return Reading(f"{label}.{ending}", name, " ".join(slots), lures)
+
+
+def _close_brands(label: str, brands: dict[str, Brand]) -> str:
+    """Write "q-ctrl" as "qctrl", so that cutting at hyphens leaves the brand whole.
+
+    Not after a letter: "microsoft-mobile" is not about "t-mobile".
+    """
+    for b in brands.values():
+        if "-" in b.written:
+            label = re.sub(rf"(?<![a-z]){re.escape(b.written)}", b.name, label)
+    return label
 
 
 def _pieces(label: str, brands: dict[str, Brand]) -> list[str]:
@@ -135,7 +148,8 @@ def _slot(piece: str) -> str:
 
 
 def brand_finder(brands: dict[str, Brand]) -> re.Pattern:
-    return re.compile("|".join(sorted(map(re.escape, brands), key=len, reverse=True)))
+    spellings = {*brands, *(b.written for b in brands.values() if b.written)}
+    return re.compile("|".join(sorted(map(re.escape, spellings), key=len, reverse=True)))
 
 
 def worth_checking(reading: Reading, brands: dict[str, Brand]) -> bool:
