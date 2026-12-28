@@ -2,6 +2,8 @@
 # `common = true` marks names that are also ordinary words or surnames: on their own
 # they prove nothing, so they count only beside a number or a lure word.
 # A hyphen in a name is optional when matching: t-mobile also finds tmobile.
+# `misspelled` lists wrong spellings seen in scam names. They count as the brand, but only
+# beside a number: many are also the real names of other businesses.
 
 [adobe]
 sites = ["adobe.com"]
@@ -252,6 +254,10 @@ sites = ["jpmorganchase.com"]
 [kaiserpermanente]
 sites = ["kaiserpermanente.org"]
 
+[keystone]
+sites = ["keyst.one"]
+common = true
+
 [kraken]
 sites = ["kraken.com"]
 
@@ -440,6 +446,7 @@ sites = ["surveymonkey.com"]
 
 [tangem]
 sites = ["tangem.com"]
+misspelled = ["tangrem"]
 
 [tesla]
 sites = ["tesla.com"]
@@ -506,6 +513,7 @@ sites = ["coinjar.com"]
 
 [coinspot]
 sites = ["coinspot.com.au"]
+misspelled = ["coinspo"]
 
 [icloud]
 sites = ["icloud.com"]
@@ -521,6 +529,7 @@ sites = ["swissborg.com"]
 
 [swyftx]
 sites = ["swyftx.com", "swyftx.com.au"]
+misspelled = ["swyft"]
 
 # Delivery
 

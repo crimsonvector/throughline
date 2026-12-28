@@ -78,11 +78,15 @@ class Store:
                 "INSERT OR IGNORE INTO names(domain, first_seen, brand, style, watched) "
                 "VALUES (?, ?, ?, ?, 0)", [(d, day, b, s) for d, b, s in names]).rowcount
 
-    def watch(self, brands: Iterable[str]) -> None:
-        """Count names kept as suggestions as watched, once their brand is in the file."""
+    def watch(self, brands: dict[str, str]) -> None:
+        """Count names kept as suggestions as watched, once their word is in the brand file.
+
+        `brands` maps each spelling to its brand, so a misspelling moves to the brand it copies.
+        """
         with self.db:
-            self.db.executemany("UPDATE names SET watched = 1 WHERE watched = 0 AND brand = ?",
-                                [(b,) for b in brands])
+            self.db.executemany(
+                "UPDATE names SET watched = 1, brand = ? WHERE watched = 0 AND brand = ?",
+                [(brand, spelling) for spelling, brand in brands.items()])
 
     def judgements(self) -> dict[str, dict[str, str]]:
         """domain -> {level: when we first gave it}, all made before a curated list had it."""

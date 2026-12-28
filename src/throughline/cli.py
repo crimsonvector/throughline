@@ -27,7 +27,7 @@ def run(args) -> int:
     brands = nm.load_brands(args.brands)
     yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
     problems = 0
-    store.watch(brands)
+    store.watch({spelling: b.name for spelling, b in brands.items()})
     lists = read_lists(store)
     days = args.days or (CATCH_UP_DAYS if store.days() else FIRST_DAYS)
     for back in range(days - 1, -1, -1):

@@ -46,13 +46,19 @@ class Reading:
     brand: str
     style: str
     lures: tuple[str, ...]
+    spelling: str               # as found in the name: "coinspo" for the brand "coinspot"
 
 
 def load_brands(path: str | Path) -> dict[str, Brand]:
+    """Every spelling to look for, misspellings included, with the brand it stands for."""
     with open(path, "rb") as f:
         raw = tomllib.load(f)
-    return {(name := n.replace("-", "")): Brand(name, tuple(v["sites"]), bool(v.get("common")), n)
-            for n, v in raw.items()}
+    out = {}
+    for written, v in raw.items():
+        name, sites = written.replace("-", ""), tuple(v["sites"])
+        out[name] = Brand(name, sites, bool(v.get("common")), written)
+        out |= {wrong: Brand(name, sites, written=wrong) for wrong in v.get("misspelled", ())}
+    return out
 
 
 def split_domain(domain: str) -> tuple[str, str]:
@@ -107,12 +113,12 @@ def read(domain: str, brands: dict[str, Brand], finder: re.Pattern | None = None
                 best = (brand, [*map(_slot, pieces[:i]), *segment, *map(_slot, pieces[i + 1:])])
     if best is None:
         return None
-    name, slots = best
+    spelling, slots = best
     if any(f"{label}.{ending}" == site or site.endswith(f".{label}.{ending}")
-           for site in brands[name].sites):
+           for site in brands[spelling].sites):
         return None
     lures = tuple(s for s in slots if s in LURES)
-    return Reading(f"{label}.{ending}", name, " ".join(slots), lures)
+    return Reading(f"{label}.{ending}", brands[spelling].name, " ".join(slots), lures, spelling)
 
 
 def _close_brands(label: str, brands: dict[str, Brand]) -> str:
@@ -153,7 +159,12 @@ def brand_finder(brands: dict[str, Brand]) -> re.Pattern:
 
 
 def worth_checking(reading: Reading, brands: dict[str, Brand]) -> bool:
-    """An ordinary word such as "block" needs a number or a lure word beside it."""
-    if not brands[reading.brand].common:
+    """An ordinary word such as "block" needs a number or a lure word beside it.
+
+    A misspelling needs a number: it is often the real name of some other business.
+    """
+    if "{num6+}" in reading.style or "{num4-5}" in reading.style:
         return True
-    return bool(reading.lures) or "{num6+}" in reading.style or "{num4-5}" in reading.style
+    if reading.spelling != reading.brand:
+        return False
+    return bool(reading.lures) or not brands[reading.brand].common

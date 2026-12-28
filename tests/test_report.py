@@ -61,9 +61,15 @@ def test_judgements_are_logged_once_and_scored_later(filled):
 
 
 def test_adding_a_suggested_brand_counts_its_names(filled):
-    filled.watch(["coinsafe"])
+    filled.watch({"coinsafe": "coinsafe"})
     a = assess(filled, "2026-01-10")
     assert a.verdicts["300004-coinsafe.com"].level == "likely" and not a.missing_brands
+
+
+def test_a_stored_misspelling_moves_to_the_brand_it_copies(filled):
+    filled.watch({"coinsafe": "coinbase"})
+    name = assess(filled, "2026-01-10").verdicts["300004-coinsafe.com"].name
+    assert (name.brand, name.watched) == ("coinbase", True)
 
 
 def test_report_day_hides_later_names(filled):
