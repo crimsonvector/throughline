@@ -196,7 +196,7 @@ def test_expired_misp_days_are_removed_and_other_files_left_alone(written):
     written("2026-09-01", datetime(2026, 9, 2, tzinfo=timezone.utc))
     assert all(a["deleted"] for a in misp_attributes(misp.parent))
     written("2026-10-15", datetime(2026, 10, 16, tzinfo=timezone.utc))
-    assert [p.name for p in misp.glob("*.json")] == ["manifest.json", "notes.json"]
+    assert sorted(p.name for p in misp.glob("*.json")) == ["manifest.json", "notes.json"]
 
 
 def test_a_run_writes_the_feed(filled, tmp_path, monkeypatch):
