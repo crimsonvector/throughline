@@ -1,0 +1,31 @@
+// Microsoft Sentinel: an email came from a Throughline name, or links to one. Subdomains count too.
+// Scheduled rule: run every hour, look back 14 days, alert when there are any results.
+// Needs the Microsoft Defender XDR connector with the EmailEvents and EmailUrlInfo tables.
+let lookback = 1h;
+let watch = ThreatIntelIndicators
+    | where TimeGenerated >= ago(14d) and SourceSystem == "Throughline"
+    | where ObservableKey == "domain-name:value"
+    | summarize arg_max(TimeGenerated, *) by Id
+    | where IsActive and ValidUntil > now()
+    | extend Labels = tostring(Data.labels)
+    | project Scam = tolower(ObservableValue), Description = tostring(Data.description), Confidence,
+              Level = extract(@"level:(\w+)", 1, Labels),
+              Brand = extract(@"brand:([^""]+)", 1, Labels),
+              Campaign = extract(@"campaign:([^""]+)", 1, Labels)
+    | where Level in ("confirmed", "likely");       // add "possible" when hunting
+let mail = EmailEvents | where TimeGenerated >= ago(lookback);
+union
+    (mail | project NetworkMessageId, Host = SenderFromDomain, FoundIn = "sender"),
+    (mail | project NetworkMessageId, Host = SenderMailFromDomain, FoundIn = "return address"),
+    (EmailUrlInfo | where TimeGenerated >= ago(lookback)
+        | project NetworkMessageId, Host = UrlDomain, FoundIn = strcat("link in ", tolower(UrlLocation)))
+| where Host contains "."
+| summarize FoundIn = make_set(FoundIn) by NetworkMessageId, Host = tolower(Host)
+| extend Parts = split(Host, ".")
+| mv-expand Cut = range(0, array_length(Parts) - 2) to typeof(int)     // a.b.scam.com, b.scam.com, scam.com
+| extend Scam = strcat_array(array_slice(Parts, Cut, -1), ".")
+| join kind=inner watch on Scam
+| join kind=inner mail on NetworkMessageId
+| project TimeGenerated, RecipientEmailAddress, SenderFromAddress, Subject, DeliveryAction, FoundIn, Host,
+          Scam, Level, Brand, Campaign, Confidence, Description, NetworkMessageId
+| order by Confidence desc, TimeGenerated desc

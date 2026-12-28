@@ -35,6 +35,7 @@ The first run collects a month, because naming styles are learned from names at 
 | `site/index.html` | The daily page: campaigns, unexplained groups, accuracy, source health |
 | `site/campaigns.json` | Everything, including the reason for each link |
 | `site/indicators.csv` | Confirmed and likely names only, for lookups in a SIEM |
+| `site/feed/` | The list for CrowdStrike Next-Gen SIEM, Microsoft Sentinel, MISP and OpenCTI: see [using the list in security tools](docs/feed.md) |
 | `data/throughline.db` | All facts. Back this file up |
 
 `data/` and `site/` are ignored by git. Don't commit them.
