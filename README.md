@@ -2,7 +2,7 @@
 
 Finds scam campaigns as their domains are registered, links the names that look like one operator's work, and shows the evidence for every link.
 
-Each day it reads about 450,000 new registrations, keeps the hundred or so that mention a watched brand, looks up who registered them where and when, and writes a page, a JSON file and a CSV. It never opens a suspected site.
+Each day it reads about 450,000 new registrations, keeps the few hundred that mention a watched brand, looks up who registered them where and when, and writes a page, a JSON file and a CSV. It never opens a suspected site.
 
 ## Quick start
 
@@ -64,7 +64,7 @@ Sharing a server address was tested and dropped. It was barely better than chanc
 ## Limits
 
 - **MetaMask is usually as fast.** In the replay, 570 names were already listed the day after registration. MetaMask added another 193 later, and the tracker had flagged 113 of those first, usually by one day. The main value is in the links and in names the lists miss.
-- **"Confirmed" means listed.** MetaMask may itself list some names by pattern, so agreement is not proof that a site was harmful.
+- **"Confirmed" means listed.** MetaMask may itself list some names by pattern, so agreement is not proof that a site was harmful. MetaMask covers crypto and CERT Polska covers Poland, so names using other brands, such as banks, delivery or phone companies, usually stay unproven.
 - **A link is not an identity.** Cloudflare gives the same pair to many customers. Links suggest one operator; they don't prove it.
 - **Watched brands only.** Other targets appear only as suggestions under "Brands you may be missing". Add them to `config/brands.toml`; only days collected after that are searched in full.
 - **Some registries refuse or limit lookups.** The tracker stops at the first refusal, remembers how long to wait, and lists it on the page. Those names can't be linked until then. Many country endings have no public lookup at all.

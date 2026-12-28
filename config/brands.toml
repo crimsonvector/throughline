@@ -1,6 +1,7 @@
 # Brands to watch. `sites` are the real addresses and are never reported.
 # `common = true` marks names that are also ordinary words or surnames: on their own
 # they prove nothing, so they count only beside a number or a lure word.
+# A hyphen in a name is optional when matching: t-mobile also finds tmobile.
 
 [adobe]
 sites = ["adobe.com"]
@@ -520,3 +521,438 @@ sites = ["swissborg.com"]
 
 [swyftx]
 sites = ["swyftx.com", "swyftx.com.au"]
+
+# Delivery
+
+[usps]
+sites = ["usps.com"]
+
+[ups]
+sites = ["ups.com"]
+common = true
+
+[fedex]
+sites = ["fedex.com"]
+
+[dhl]
+sites = ["dhl.com"]
+
+[royalmail]
+sites = ["royalmail.com"]
+
+[evri]
+sites = ["evri.com"]
+
+[canadapost]
+sites = ["canadapost.ca", "canadapost-postescanada.ca"]
+
+[auspost]
+sites = ["auspost.com.au"]
+
+# Road tolls
+
+[e-zpass]
+sites = ["e-zpassny.com", "ezpassnj.com", "ezpassva.com", "e-zpassiag.com"]
+
+[sunpass]
+sites = ["sunpass.com"]
+
+[fastrak]
+sites = ["bayareafastrak.org"]
+common = true
+
+[txtag]
+sites = ["txtag.org"]
+
+[peachpass]
+sites = ["peachpass.com"]
+
+# Phone and internet
+
+[verizon]
+sites = ["verizon.com"]
+
+[t-mobile]
+sites = ["t-mobile.com"]
+
+[att]
+sites = ["att.com"]
+common = true
+
+[xfinity]
+sites = ["xfinity.com"]
+
+[comcast]
+sites = ["comcast.com"]
+
+[vodafone]
+sites = ["vodafone.com"]
+
+# Government
+
+[irs]
+sites = ["irs.gov"]
+common = true
+
+[medicare]
+sites = ["medicare.gov"]
+common = true
+
+[socialsecurity]
+sites = ["ssa.gov"]
+common = true
+
+[dmv]
+sites = ["dmv.ca.gov"]
+common = true
+
+[hmrc]
+sites = ["hmrc.gov.uk"]
+
+# Email, messaging and payments
+
+[outlook]
+sites = ["outlook.com"]
+common = true
+
+[yahoo]
+sites = ["yahoo.com"]
+
+[whatsapp]
+sites = ["whatsapp.com"]
+
+[venmo]
+sites = ["venmo.com"]
+
+[zelle]
+sites = ["zellepay.com", "zelle.com"]
+common = true
+
+# Crypto names the tracker itself suggested
+
+[bitbox]
+sites = ["bitbox.swiss"]
+
+[coinsquare]
+sites = ["coinsquare.com"]
+
+[ndax]
+sites = ["ndax.io"]
+
+# US banks, brokers and payments
+
+[citi]
+sites = ["citi.com", "citigroup.com"]
+common = true
+
+[citibank]
+sites = ["citibank.com", "citibankonline.com"]
+
+[pnc]
+sites = ["pnc.com"]
+common = true
+
+[usaa]
+sites = ["usaa.com"]
+
+[navyfederal]
+sites = ["navyfederal.org"]
+
+[fidelity]
+sites = ["fidelity.com"]
+common = true
+
+[vanguard]
+sites = ["vanguard.com"]
+common = true
+
+[chime]
+sites = ["chime.com"]
+common = true
+
+[cashapp]
+sites = ["cash.app"]
+
+[sofi]
+sites = ["sofi.com"]
+common = true
+
+[webull]
+sites = ["webull.com"]
+
+[moomoo]
+sites = ["moomoo.com"]
+
+[wealthfront]
+sites = ["wealthfront.com"]
+
+[ibkr]
+sites = ["ibkr.com", "interactivebrokers.com"]
+
+[raymondjames]
+sites = ["raymondjames.com"]
+
+[jpmorgan]
+sites = ["jpmorgan.com"]
+
+[chasebank]
+sites = ["chase.com"]
+
+[amex]
+sites = ["amex.com", "americanexpress.com"]
+
+[intuit]
+sites = ["intuit.com"]
+
+[quickbooks]
+sites = ["quickbooks.com", "quickbooks.intuit.com"]
+
+[turbotax]
+sites = ["turbotax.com", "turbotax.intuit.com"]
+
+[hrblock]
+sites = ["hrblock.com"]
+
+[klarna]
+sites = ["klarna.com"]
+
+[mercury]
+sites = ["mercury.com"]
+common = true
+
+[fifththird]
+sites = ["53.com"]
+
+[keybank]
+sites = ["key.com", "keybank.com"]
+
+# Banks and payments elsewhere
+
+[rbc]
+sites = ["rbc.com", "rbcroyalbank.com"]
+common = true
+
+[scotiabank]
+sites = ["scotiabank.com"]
+
+[cibc]
+sites = ["cibc.com"]
+
+[bmo]
+sites = ["bmo.com"]
+common = true
+
+[interac]
+sites = ["interac.ca"]
+
+[wealthsimple]
+sites = ["wealthsimple.com"]
+
+[desjardins]
+sites = ["desjardins.com"]
+
+[questrade]
+sites = ["questrade.com"]
+
+[hsbc]
+sites = ["hsbc.com", "hsbc.co.uk"]
+
+[santander]
+sites = ["santander.com", "santander.co.uk", "santanderbank.com"]
+
+[barclays]
+sites = ["barclays.com", "barclays.co.uk"]
+
+[lloyds]
+sites = ["lloydsbank.com", "lloydsbankinggroup.com"]
+common = true
+
+[natwest]
+sites = ["natwest.com"]
+
+[monzo]
+sites = ["monzo.com"]
+
+[revolut]
+sites = ["revolut.com"]
+
+[westpac]
+sites = ["westpac.com.au", "westpac.co.nz"]
+
+[anz]
+sites = ["anz.com", "anz.com.au", "anz.co.nz"]
+common = true
+
+[commbank]
+sites = ["commbank.com.au"]
+
+[bbva]
+sites = ["bbva.com", "bbva.es", "bbva.mx"]
+
+[skrill]
+sites = ["skrill.com"]
+
+# Crypto services
+
+[okx]
+sites = ["okx.com"]
+
+[uniswap]
+sites = ["uniswap.org"]
+
+[hyperliquid]
+sites = ["hyperliquid.xyz"]
+
+[polymarket]
+sites = ["polymarket.com"]
+
+[changenow]
+sites = ["changenow.io"]
+
+[htx]
+sites = ["htx.com"]
+common = true
+
+[aave]
+sites = ["aave.com"]
+
+[safepal]
+sites = ["safepal.com"]
+
+[pumpfun]
+sites = ["pump.fun"]
+
+[keplr]
+sites = ["keplr.app"]
+
+[kalshi]
+sites = ["kalshi.com"]
+
+[etherscan]
+sites = ["etherscan.io"]
+
+# Tech
+
+[zoom]
+sites = ["zoom.us", "zoom.com"]
+
+[linkedin]
+sites = ["linkedin.com"]
+
+[instagram]
+sites = ["instagram.com"]
+
+[tiktok]
+sites = ["tiktok.com"]
+common = true
+
+[telegram]
+sites = ["telegram.org"]
+common = true
+
+[discord]
+sites = ["discord.com", "discordapp.com"]
+common = true
+
+[steam]
+sites = ["steampowered.com", "steamcommunity.com"]
+common = true
+
+[roblox]
+sites = ["roblox.com"]
+common = true
+
+[okta]
+sites = ["okta.com"]
+common = true
+
+[cloudflare]
+sites = ["cloudflare.com"]
+
+[aws]
+sites = ["aws.amazon.com", "amazonaws.com"]
+common = true
+
+[ebay]
+sites = ["ebay.com"]
+
+[booking]
+sites = ["booking.com"]
+common = true
+
+[claude]
+sites = ["claude.ai", "claude.com"]
+common = true
+
+[copilot]
+sites = ["copilot.microsoft.com"]
+common = true
+
+[deepseek]
+sites = ["deepseek.com"]
+
+[grok]
+sites = ["grok.com"]
+common = true
+
+[onedrive]
+sites = ["onedrive.com", "onedrive.live.com"]
+
+[sharepoint]
+sites = ["sharepoint.com"]
+
+[protonmail]
+sites = ["protonmail.com", "proton.me"]
+
+[godaddy]
+sites = ["godaddy.com"]
+
+[norton]
+sites = ["norton.com"]
+common = true
+
+[mcafee]
+sites = ["mcafee.com"]
+
+[anydesk]
+sites = ["anydesk.com"]
+
+[teamviewer]
+sites = ["teamviewer.com"]
+
+[connectwise]
+sites = ["connectwise.com"]
+
+[citrix]
+sites = ["citrix.com"]
+
+[fortinet]
+sites = ["fortinet.com"]
+
+[snapchat]
+sites = ["snapchat.com"]
+
+# Common in Polish scams, which CERT Polska can confirm
+
+[mbank]
+sites = ["mbank.pl"]
+
+[ipko]
+sites = ["ipko.pl"]
+
+[pekao]
+sites = ["pekao.com.pl"]
+
+[olx]
+sites = ["olx.pl", "olx.com.br"]
+common = true
+
+[allegro]
+sites = ["allegro.pl"]
+common = true
+
+[inpost]
+sites = ["inpost.pl"]
+
+[vinted]
+sites = ["vinted.com", "vinted.pl"]
