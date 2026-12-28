@@ -32,7 +32,7 @@ The first run collects a month, because naming styles are learned from names at 
 
 | File | Contents |
 |---|---|
-| `site/index.html` | The daily page: campaigns, unexplained groups, accuracy, source health |
+| `site/index.html` | The daily page: campaigns, unexplained groups, 90 days of charts, accuracy, source health. One file that loads nothing from the network |
 | `site/campaigns.json` | Everything, including the reason for each link |
 | `site/indicators.csv` | Confirmed and likely names only, for lookups in a SIEM |
 | `site/feed/` | The list for CrowdStrike Next-Gen SIEM, Microsoft Sentinel, MISP and OpenCTI: see [using the list in security tools](docs/feed.md) |
@@ -112,6 +112,8 @@ Only the start of a run, and whether and how it failed (such as `exit-code, stat
 | [CERT Polska](https://cert.pl/en/warning-list/) | Confirming names | See site |
 | [PhishDestroy](https://github.com/phishdestroy/destroylist), [phishunt](https://phishunt.io/), [ScamSniffer](https://github.com/scamsniffer/scam-database) | Mentioned beside a name, never used to confirm | ScamSniffer is GPL-3.0 and its open list runs about a week behind |
 | Public RDAP servers, [Google Public DNS](https://dns.google/) | Registrar, dates, name servers, address | – |
+
+The page's typefaces, Ubuntu Sans and Ubuntu Sans Mono, are in `src/throughline/web/fonts/` under the [Ubuntu Font Licence](src/throughline/web/fonts/LICENCE.txt), not this repository's licence.
 
 Lists are downloaded at run time. Only the fact that a list contains one of our names is stored. Registrant details are never stored.
 

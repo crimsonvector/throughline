@@ -164,3 +164,11 @@ class Store:
 
     def last_lists(self) -> dict[str, sqlite3.Row]:
         return {r["name"]: r for r in self.db.execute("SELECT * FROM lists ORDER BY fetched_at")}
+
+    def second_reads(self) -> dict[str, str]:
+        """When each list was read for the second time. A name found before that was on it all along."""
+        reads: dict[str, list[str]] = defaultdict(list)
+        for r in self.db.execute("SELECT name, fetched_at FROM lists WHERE outcome = 'ok' "
+                                 "ORDER BY fetched_at"):
+            reads[r["name"]].append(r["fetched_at"])
+        return {name: times[1] for name, times in reads.items() if len(times) > 1}
