@@ -8,7 +8,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import feed
+from . import feed, page
 from . import names as nm
 from .assess import assess, remember
 from .pipeline import collect, look_up, note_listings, read_lists
@@ -51,7 +51,8 @@ def run(args) -> int:
     latest = store.days()[-1]["day"]
     result = assess(store, latest)
     remember(store, result)
-    for path in write(result, store, args.out) + feed.write(result, Path(args.out) / "feed"):
+    for path in (*write(result, args.out), *feed.write(result, Path(args.out) / "feed"),
+                 page.write(result, store, args.out)):
         log.info("wrote %s", path)
     if (yesterday - date.fromisoformat(latest)).days > STALE_DAYS or not lists:
         log.error("the report is out of date: newest day %s, lists read: %s", latest,

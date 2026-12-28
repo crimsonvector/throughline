@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="/*POLICY*/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>/*TITLE*/</title>
+<style>
+/*STYLE*/</style>
+<script>/*THEME*/</script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap"><h1 id="title"></h1>
+    <div class="told"><button class="btn" id="theme" type="button"></button><p class="lead" id="lead"></p></div></div>
+  <div id="line"></div>
+</header>
+<main>
+<noscript><p>This page needs JavaScript. The same results are in campaigns.json and indicators.csv, beside it.</p></noscript>
+<div class="bar">
+  <div class="filters" role="group" aria-label="Filters for the whole page">
+    <div class="seg" id="range" role="group" aria-label="Dates"></div>
+    <select class="field" id="brand" aria-label="Brand"></select>
+    <div class="levels" id="levels"></div>
+    <input class="field" id="q" type="search" placeholder="Search" aria-label="Search names" autocomplete="off" spellcheck="false">
+    <button class="link" id="clear" type="button" hidden>Clear</button>
+    <div class="result"><span class="small" id="found" role="status"></span>
+      <button class="btn small" id="csv" type="button" aria-label="Download these names as CSV">CSV</button>
+      <button class="btn small" id="json" type="button" aria-label="Download these names as JSON">JSON</button></div>
+  </div>
+</div>
+
+<section id="s-campaign">
+  <h2></h2><p class="soft">Names that look like one operator's work. The most new names come first. They are written with [.] so they can't be opened by accident, and none of these sites was visited.</p>
+  <div class="sizes" id="sizes"></div>
+  <div class="card list"></div>
+</section>
+
+<section id="s-group">
+  <h2></h2><p class="soft">Registered together, but with no known scam among them. Some will be harmless.</p>
+  <div class="card list"></div>
+</section>
+
+<section id="s-single">
+  <h2></h2><p class="soft">Not linked to a campaign.</p>
+  <div class="card list"></div>
+</section>
+
+<section>
+  <h2>Day by day</h2>
+  <p class="soft">Faded days are outside the dates chosen above. A brand only has names from around the day it was added to the brand file.</p>
+  <div class="charts">
+    <div class="card"><div class="chead"><h3>New names each day</h3><button class="link small" id="tab" type="button" aria-expanded="false">Show as table</button></div>
+      <div id="perday" tabindex="0" role="group" aria-label="Chart of new names each day. Use the left and right arrow keys to read each day."></div><div id="perdayt" class="scroll" hidden></div></div>
+    <div class="card"><h3 id="bt"></h3><p class="soft small">Confirmed, likely and possible names. Choose a brand to filter the page.</p><div class="brands" id="brands"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>How accurate this is</h2>
+  <div id="ahead"></div>
+  <p class="soft">Of names at least a week old, how many a curated scam list now has. Each name is judged again without its own listing, using everything known today, so this looks better than a judgement made on the day.</p>
+  <div class="card scroll"><table id="acc"></table></div>
+  <details class="plain"><summary id="stylecount"></summary><div class="card scroll"><table id="styles"></table></div></details>
+</section>
+
+<div class="slab"><section>
+  <h2>Send it to your security tools</h2>
+  <p class="soft">Your tools read these files and look for the names in your own email and DNS logs. The logs never leave your company.</p>
+  <div class="card scroll"><table class="feeds">
+    <thead><tr><th>For</th><th>File, beside this page</th><th>Looks for names in</th></tr></thead>
+    <tbody><tr><td>CrowdStrike Falcon Next-Gen SIEM</td><td class="mono">feed/crowdstrike.csv</td><td>DNS lookups on devices, email senders</td></tr>
+    <tr><td>Microsoft Sentinel</td><td class="mono">feed/sentinel.json</td><td>DNS lookups, email senders, links in email</td></tr>
+    <tr><td>MISP</td><td class="mono">feed/misp/</td><td>Whatever MISP passes the list to</td></tr>
+    <tr><td>OpenCTI, and other STIX 2.1 tools</td><td class="mono">feed/stix.json</td><td>Whatever the tool is connected to; includes the campaigns</td></tr>
+    <tr><td>DNS filters and firewalls</td><td class="mono">feed/block.txt</td><td>Confirmed names only</td></tr></tbody></table></div>
+  <div class="card scroll"><table class="feeds" id="act"></table></div>
+</section>
+
+<section id="s-missing"><h2>Brands you may be missing</h2><p id="missing"></p></section>
+
+<section><h2>Sources</h2><div class="card scroll"><table id="sources"></table></div><div id="paused"></div>
+<p class="soft small">New registrations: SANS Internet Storm Center. Registration records: public RDAP servers. Typefaces: Ubuntu Sans and Ubuntu Sans Mono, by Canonical and Dalton Maag, under the Ubuntu Font Licence 1.0.</p></section></div>
+</main>
+<div class="tip" id="tip" role="presentation"></div>
+<dialog id="dlg" aria-labelledby="dn"><div class="dlg" id="dlgb"></div></dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

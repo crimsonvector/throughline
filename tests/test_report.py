@@ -4,7 +4,7 @@ import json
 
 from throughline.assess import assess, remember
 from throughline.cli import main
-from throughline.report import as_csv, as_html, write
+from throughline.report import as_csv, write
 
 
 def test_levels(filled):
@@ -57,7 +57,6 @@ def test_judgements_are_logged_once_and_scored_later(filled):
     filled.add_facts("300001-kraken.com", "MetaMask", {"listed": "yes"})
     later = assess(filled, "2099-01-01")
     assert later.ahead == {"likely": (1, 1), "possible": (3, 0)}
-    assert "1 of 1 names have been listed since" in as_html(later, filled)
 
 
 def test_adding_a_suggested_brand_counts_its_names(filled):
@@ -82,16 +81,9 @@ def test_csv_has_only_confirmed_and_likely(filled):
     assert "300002-trezor.com" not in {r["domain"] for r in rows}
 
 
-def test_page_is_escaped_and_defanged(filled):
-    page = as_html(assess(filled, "2026-01-10"), filled)
-    assert "300001-kraken[.]com" in page and "300001-kraken.com</td>" not in page
-    assert "<Reg>" not in page and "&lt;Reg&gt;" in page
-    assert "<a " not in page and "<script" not in page
-
-
 def test_write_and_show(filled, tmp_path, capsys, monkeypatch):
-    paths = write(assess(filled, "2026-01-10"), filled, tmp_path / "site")
-    assert sorted(p.name for p in paths) == ["campaigns.json", "index.html", "indicators.csv"]
+    paths = write(assess(filled, "2026-01-10"), tmp_path / "site")
+    assert sorted(p.name for p in paths) == ["campaigns.json", "indicators.csv"]
     assert json.loads((tmp_path / "site/campaigns.json").read_text())["day"] == "2026-01-10"
     monkeypatch.setattr("throughline.cli.Store", lambda path: filled)
     assert main(["show", "300001-kraken[.]com"]) == 0
