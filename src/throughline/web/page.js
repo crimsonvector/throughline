@@ -214,6 +214,8 @@ theme.onclick=()=>{const to=light()?"dark":"light";document.documentElement.data
   :[el("p","soft","The real test, how many names get listed after we flag them, appears here once the tracker has run for a week.")]));
  grid($("#acc"),[["Level"],["Evidence"],["Older names","n"],["Now on a list","n"],["Share","n"],[""]],D.record.map(([k,t,c])=>{const i=el("i",k);i.style.width=c/t*100+"%";
   return el("tr","",level(k),el("td","",what[k]),num(fmt(t)),num(fmt(c)),num(share(c,t)),el("td","",el("div","meter",i)))}));
+ {const u=D.undated,p=$("#undated");p.hidden=!u.length;
+  p.append(el("b","","Blind spot. "),"Most names with these endings have no registration record: "+u.slice(0,12).map(([e,w,t])=>`.${e} (${fmt(w)} of ${fmt(t)})`).join(", ")+(u.length>12?` and ${plural(u.length-12,"more ending")}`:"")+". Without one, a name can't be linked to a campaign, so scams there are easier to miss.")}
  $("#stylecount").textContent=`Scam naming styles learned so far (${D.styles.length})`;
  grid($("#styles"),[["Style"],["Older names","n"],["Now on a list","n"],["Share","n"]],D.styles.map(([s,t,c])=>el("tr","",el("td","mono",s),num(fmt(t)),num(fmt(c)),num(share(c,t)))));
  const act={confirmed:"Block, or raise an alert",likely:"Raise an alert",possible:"Search for it, without an alert",unproven:"Nothing: these are never sent"};
