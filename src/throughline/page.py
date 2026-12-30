@@ -14,11 +14,13 @@ import re
 import struct
 import zlib
 from collections import Counter
+from collections.abc import Iterable
 from datetime import date, timedelta
 from pathlib import Path
 
 from .assess import LEVELS, Assessment
 from .feed import ACTION, KEEP_DAYS, current
+from .links import Name
 from .report import save
 from .sources import SCAM_LISTS
 from .store import Store
@@ -61,10 +63,26 @@ def as_data(a: Assessment, store: Store) -> dict:
                         [at[n.domain] for n in c.names]] for kind, c in groups],
             "record": [[k, *counts] for k, counts in a.record.items()],
             "ahead": [[k, *counts] for k, counts in a.ahead.items()],
+            "undated": _undated(v.name for v in shown),
             "styles": [[s.style, s.settled, s.confirmed] for s in trusted],
             "missing": list(a.missing_brands.items())[:15],
             "feed": {k: [sent[k], KEEP_DAYS[k]] for k in ACTION},
             "second": store.second_reads(), **_sources(store)}
+
+
+def _undated(names: Iterable[Name]) -> list[list]:
+    """[ending, names without a registration date, all names] where most have none.
+
+    Links need that date, so these names can never join a campaign.
+    """
+    every, without = Counter(), Counter()
+    for n in names:
+        if n.status != "not registered":
+            ending = n.domain.rsplit(".", 1)[-1]
+            every[ending] += 1
+            without[ending] += not n.registered_at
+    return sorted(([e, w, every[e]] for e, w in without.items() if 2 * w > every[e]),
+                  key=lambda r: (-r[1], r[0]))
 
 
 def _sources(store: Store) -> dict:

@@ -84,6 +84,19 @@ def test_real_accuracy_appears_once_names_were_judged_early(filled):
     assert data["ahead"] == [["likely", 1, 1], ["possible", 3, 0]]
 
 
+def test_endings_without_registration_records_are_named(store):
+    store.add_day("2026-01-10", 10, "x", [(d, "ledger", "{num6+} {brand}") for d in (
+        "100001-ledger.shop", "100002-ledger.shop", "100003-ledger.shop",       # one of three answered
+        "100004-ledger.asia",                                                   # none
+        "100005-ledger.top", "100006-ledger.top",                               # half: the registry works
+        "100007-ledger.live")])                                                 # no longer registered
+    for d in ("100003-ledger.shop", "100006-ledger.top"):
+        store.add_facts(d, "registry", {"registered_at": "2026-01-09T10:00:00Z"})
+    store.add_facts("100007-ledger.live", "registry", {"status": "not registered"})
+    data = as_data(assess(store, "2026-01-10"), store)
+    assert data["undated"] == [["shop", 2, 3], ["asia", 1, 1]]
+
+
 def test_sources_show_failures_and_waits(filled):
     filled.record_list("MetaMask", 5, "ok")
     filled.record_list("CERT Polska", 0, "host: HTTP 503")
